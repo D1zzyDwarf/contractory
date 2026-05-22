@@ -356,6 +356,10 @@ pub fn run() {
             // resolving identity, so the persisted key is available at the new
             // path on first launch after the identifier change.
             migration::migrate_legacy_data_dir(&app_handle);
+            // Sync shared agent data from the canonical dev data directory to
+            // this worktree's data directory. Must run after legacy migration
+            // (which may populate missing files) and before
+            // restore_managed_agents_on_launch (which reads managed-agents.json).
             migration::sync_shared_agent_data(&app_handle);
 
             // Resolve persisted identity key (env var → file → generate+save).
