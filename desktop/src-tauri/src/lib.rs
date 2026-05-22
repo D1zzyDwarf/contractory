@@ -356,6 +356,7 @@ pub fn run() {
             // resolving identity, so the persisted key is available at the new
             // path on first launch after the identifier change.
             migration::migrate_legacy_data_dir(&app_handle);
+            migration::sync_shared_agent_data(&app_handle);
 
             // Resolve persisted identity key (env var → file → generate+save).
             // This is fatal — the app should not start with an ephemeral identity
